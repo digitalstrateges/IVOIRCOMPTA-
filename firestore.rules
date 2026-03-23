@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: /users/{uid}
+    // Fields: uid, name, email, businessName, location, logo, learningProfile
+    
+    // Collection: /users/{uid}/products/{productId}
+    // Fields: id, name, price, stock, category, image, sku, minStock
+    
+    // Collection: /users/{uid}/transactions/{transactionId}
+    // Fields: id, type, amount, date, items, customerName, staffName, paymentMethod
+    
+    // Collection: /users/{uid}/debts/{debtId}
+    // Fields: id, customerName, amount, dueDate, status, createdAt
+    
+    // Collection: /users/{uid}/suppliers/{supplierId}
+    // Fields: id, name, contact, category
+    
+    // Collection: /users/{uid}/customers/{customerId}
+    // Fields: id, name, phone, email, totalSpent
+    
+    // Collection: /users/{uid}/notifications/{notificationId}
+    // Fields: id, type, title, message, timestamp, isRead, amount
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidString(val, min, max) {
+      return val is string && val.size() >= min && val.size() <= max;
+    }
+
+    function isValidNumber(val, min, max) {
+      return val is number && val >= min && val <= max;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+    
+    match /feedback/{feedbackId} {
+      allow create: if isAuthenticated();
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      
+      match /products/{productId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /transactions/{transactionId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /debts/{debtId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /suppliers/{supplierId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /customers/{customerId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /notifications/{notificationId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

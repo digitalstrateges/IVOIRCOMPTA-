@@ -1,0 +1,9 @@
+{
+  "name": "IVOIRCOMPTA Pro",
+  "description": "IVOIRCOMPTA - Business OS Intelligent Pro avec IA Synesthésique et Gouvernance Native.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

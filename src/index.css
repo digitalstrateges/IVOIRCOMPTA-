@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#020617] text-slate-100 font-inter antialiased select-none transition-colors duration-500;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  html.light-mode body {
+    @apply bg-slate-50 text-slate-900;
+  }
+  
+  html.light-mode .bg-slate-900 {
+    @apply bg-white border-slate-200 shadow-sm;
+  }
+  
+  html.light-mode .bg-slate-950 {
+    @apply bg-slate-50 border-slate-200;
+  }
+  
+  html.light-mode .text-white {
+    @apply text-slate-900;
+  }
+  
+  html.light-mode .text-slate-500 {
+    @apply text-slate-500;
+  }
+  
+  html.light-mode .border-slate-800 {
+    @apply border-slate-200;
+  }
+}
+
+@layer components {
+  .ivoir-gradient {
+    background: linear-gradient(135deg, #FF8200 0%, #FFFFFF 50%, #009E60 100%);
+  }
+  
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full;
+  }
+
+  .splash-footer {
+    @apply mt-16 text-[#475569] text-[11px] font-black uppercase tracking-[0.6em] italic;
+  }
+  
+  #splash-screen {
+    @apply fixed inset-0 bg-[#020617] flex flex-col items-center justify-center z-[9999] transition-opacity duration-500;
+  }
+  
+  .splash-logo {
+    @apply w-[140px] h-[140px] rounded-[48px] ivoir-gradient flex items-center justify-center text-[70px] font-black text-white shadow-[0_30px_80px_rgba(255,130,0,0.3)] border-4 border-white/10;
+    animation: pulse 2s infinite ease-in-out;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 25px 60px rgba(255, 130, 0, 0.2); }
+    50% { transform: scale(1.08); box-shadow: 0 40px 100px rgba(255, 130, 0, 0.5); }
+    100% { transform: scale(1); box-shadow: 0 25px 60px rgba(255, 130, 0, 0.2); }
+  }
+  
+  .splash-text {
+    @apply mt-10 font-black italic tracking-tighter text-[50px] text-white uppercase;
+  }
+  
+  .loader-bar {
+    @apply w-[260px] h-1 bg-white/5 rounded-full mt-8 overflow-hidden;
+  }
+  
+  .loader-progress {
+    @apply w-[40%] h-full bg-[#FF8200] shadow-[0_0_20px_#FF8200];
+    animation: load 1.2s infinite ease-in-out;
+  }
+  
+  @keyframes load {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(350%); }
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

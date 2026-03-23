@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Business owner profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "businessName": { "type": "string" },
+        "location": { "type": "string" },
+        "logo": { "type": "string" },
+        "learningProfile": {
+          "type": "object",
+          "properties": {
+            "appMode": { "type": "string", "enum": ["simple", "expert"] },
+            "completedOnboarding": { "type": "boolean" }
+          }
+        }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "stock": { "type": "number" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "sku": { "type": "string" },
+        "minStock": { "type": "number" }
+      },
+      "required": ["id", "name", "price", "stock"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Sale or expense record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["sale", "expense"] },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "customerName": { "type": "string" },
+        "staffName": { "type": "string" },
+        "paymentMethod": { "type": "string" }
+      },
+      "required": ["id", "type", "amount", "date"]
+    },
+    "Debt": {
+      "title": "Debt",
+      "description": "Customer credit record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerName": { "type": "string" },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "paid"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "customerName", "amount", "status"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Business partner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "contact": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Client record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "totalSpent": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "PushNotification": {
+      "title": "Push Notification",
+      "description": "System or activity alert",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "amount": { "type": "number" }
+      },
+      "required": ["id", "title", "message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile data"
+    },
+    "/users/{uid}/products/{productId}": {
+      "schema": "Product",
+      "description": "User's inventory"
+    },
+    "/users/{uid}/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "User's sales and expenses"
+    },
+    "/users/{uid}/debts/{debtId}": {
+      "schema": "Debt",
+      "description": "User's credit records"
+    },
+    "/users/{uid}/suppliers/{supplierId}": {
+      "schema": "Supplier",
+      "description": "User's suppliers"
+    },
+    "/users/{uid}/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "User's customers"
+    },
+    "/users/{uid}/notifications/{notificationId}": {
+      "schema": "PushNotification",
+      "description": "User's activity feed"
+    }
+  }
+}
